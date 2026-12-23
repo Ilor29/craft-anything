@@ -41,6 +41,8 @@ pub const MANIFEST_LOCK: &str = "inbox/craft.lock";
 /// `ai::rebuild::ledger`), and the lock every change to it holds.
 pub const SPENDING_HOLDS: &str = "inbox/spending-holds.json";
 pub const SPENDING_LOCK: &str = "inbox/spending.lock";
+/// The lock a build of the project holds from its start to its end ([`lock_build`]).
+pub const BUILD_LOCK: &str = "inbox/build.lock";
 /// How long a save waits for [`MANIFEST_LOCK`] before saying the project is busy.
 const MANIFEST_LOCK_WAIT: std::time::Duration = std::time::Duration::from_secs(2);
 /// How often a waiting save asks for [`MANIFEST_LOCK`] again.
@@ -1270,6 +1272,26 @@ impl ProjectUsage {
 pub struct Workspace {
     pub root: PathBuf,
     pub manifest: Manifest,
+}
+
+/// Take [`BUILD_LOCK`], so no other window or command builds this project at the same time. The
+/// system releases it when the process ends, however it ends, so a crash never leaves the project
+/// locked. Fails at once while another build holds it, see [`is_already_building`].
+pub fn lock_build(root: &Path) -> Result<craft_anything_platform::fs::HeldLock, ToolError> {
+    crate::inbox::ensure_dir(root)?;
+    craft_anything_platform::fs::lock_exclusive(&root.join(BUILD_LOCK), std::time::Duration::ZERO, None).map_err(|e| {
+        if e.code != ErrorCode::TimedOut {
+            return e;
+        }
+        ToolError::new(ErrorCode::BadInput, "This project is already building.")
+            .with_remediation("Another Craft Anything window or command is building it. Wait until it ends, or stop it there.")
+            .with_details(serde_json::json!({ "already_building": true }))
+    })
+}
+
+/// Whether [`lock_build`] failed because another build of the project is under way.
+pub fn is_already_building(e: &ToolError) -> bool {
+    e.details.as_ref().and_then(|d| d.get("already_building")).and_then(Value::as_bool).unwrap_or(false)
 }
 
 /// Take [`MANIFEST_LOCK`], waiting a moment for another save. The returned file holds the lock;

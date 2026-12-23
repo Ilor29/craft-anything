@@ -771,7 +771,7 @@ fn names_controls(c: &str) -> bool {
 
 /// The records a shell command is judged by name for: the manifest (where the approvals are kept),
 /// its lock (whose identity every save depends on), the feed, the spending ledger and its lock
-/// (what holds a build to its spending limit), and what a person's own tests did before their
+/// (what holds a build to its spending limit), the lock that keeps a second build out, and what a person's own tests did before their
 /// request (what excuses a failing test). The inbox is judged by its path ([`reaches_inbox`]).
 const RECORD_NAMES: &[&str] = &[
     crate::workspace::MANIFEST,
@@ -779,6 +779,7 @@ const RECORD_NAMES: &[&str] = &[
     crate::feed::FEED_FILE,
     crate::workspace::SPENDING_HOLDS,
     crate::workspace::SPENDING_LOCK,
+    crate::workspace::BUILD_LOCK,
     crate::workspace::OWN_TESTS_BASELINE,
 ];
 
@@ -2117,6 +2118,7 @@ mod tests {
             "echo x > inbox/craft.lock",
             "echo '{}' > inbox/spending-holds.json",
             "rm inbox/spending.lock",
+            "rm inbox/build.lock",
             &format!("echo yes > \"{inbox}/1.answer.json\""),
             // The shell joins quoted pieces, and the marker can be taken away first.
             "env -u CRAFT_ANYTHING_AGENT craft-anything-cli project-approv'als-set' --kind publish --mode allow",

@@ -171,6 +171,10 @@ Projection notices are translated by the UI before literal question and reply va
 inserted; CLI and MCP keep their English wording. They are not written back into the conversation. UI reply writes also run on a
 worker; a failed submission keeps the typed draft.
 
+A build holds the OS lock on `<project>/inbox/build.lock` from its start to its end, so the app, the
+CLI and MCP servers never build one project at the same time; a second start is refused at once. The
+file is empty and stays in place; the system releases the lock when the process ends, even in a crash.
+
 Every save of `<project>/craft.json` holds `<project>/inbox/craft.lock` from its reread of the
 file to its write, so no other save that takes the lock can land between them. The lock is
 owner-only on Unix; on Windows it inherits the permissions of the inbox it lives in. A save that

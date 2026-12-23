@@ -85,6 +85,9 @@ impl RunSet {
                 ToolError::new(ErrorCode::BadInput, "This project is already building.").with_remediation("Add to it while it works, or stop it first.")
             );
         }
+        // Another window or command may be building it: its records must stay as they are. The
+        // starter takes the lock again, for as long as the run lasts.
+        let free = lock_build(&ws.root)?;
         // A new attempt must not show the previous run's Try again line, even when it is queued or
         // refused before a builder turn. The same reset is in a direct `RebuildRun::start`, and a
         // failed reset refuses the attempt instead of leaving the old line saved.
@@ -95,6 +98,7 @@ impl RunSet {
         let saved = queued_request::restore(&ws, &mut opts)?;
         if !self.held && self.active() < self.limit && self.queue.is_empty() {
             let root = ws.root.clone();
+            drop(free);
             let run = (self.starter)(hub, ws.clone(), opts)?;
             queued_request::finished(&ws, saved.as_ref());
             self.runs.insert(root, run);
@@ -132,7 +136,10 @@ impl RunSet {
                 }
                 Err(e) => {
                     let message = e.for_people();
-                    let _ = keep.set_status(Status::NeedsYou, message.clone());
+                    // Building elsewhere, the status is that build's to say.
+                    if !is_already_building(&e) {
+                        let _ = keep.set_status(Status::NeedsYou, message.clone());
+                    }
                     out.push((root, RunEvent::Finished { ok: false, message, paused: false }));
                 }
             }
@@ -313,6 +320,42 @@ mod tests {
                 "the next run receives the request, its display text and its pictures after the queue is gone"
             );
         }
+    }
+
+    /// The app and the CLI each keep their own runs: a project one of them builds is refused by the
+    /// other, whose start or turn in the queue leaves the first build's records alone.
+    #[test]
+    fn a_project_building_elsewhere_is_refused_and_keeps_its_records() {
+        let d = tempfile::tempdir().unwrap();
+        let a = Workspace::create(d.path(), "A", "A game", TargetRef::None).unwrap();
+        let mut b = Workspace::create(d.path(), "B", "A game", TargetRef::None).unwrap();
+        let hub = hub();
+        let fake = StandIns::new();
+        let mut set = RunSet::new(1).with_starter(Box::new({
+            let mut start = fake.starter();
+            // The built-in starter takes the lock for the run.
+            move |hub, ws, opts| lock_build(&ws.root).and_then(|_| start(hub, ws, opts))
+        }));
+        set.start(&hub, a.clone(), RunOptions::default()).unwrap();
+        set.start(&hub, b.clone(), RunOptions::default()).unwrap();
+
+        let elsewhere = lock_build(&b.root).unwrap();
+        ProjectUsage::update(&b.root, |u| u.last_run = Some(RunUsage { turns: 3, ..RunUsage::default() })).unwrap();
+        b.reload().unwrap();
+        b.set_status(Status::Building, "Building").unwrap();
+        fake.finish(&a.root);
+        let refused = |e: &RunEvent| matches!(e, RunEvent::Finished { ok: false, message, .. } if message.contains("already building"));
+        assert!(set.poll(&hub).iter().any(|(root, e)| root == &b.root && refused(e)), "its turn came while it builds elsewhere");
+        for direct in [false, true] {
+            let ws = Workspace::open(&b.root).unwrap();
+            let error = if direct { RebuildRun::start(&hub, ws, RunOptions::default()).err() } else { set.start(&hub, ws, RunOptions::default()).err() };
+            assert!(error.is_some_and(|e| is_already_building(&e)), "direct: {direct}");
+        }
+        assert_eq!(Workspace::open(&b.root).unwrap().manifest.status, Status::Building, "the other build's status stays");
+        assert_eq!(ProjectUsage::read(&b.root).known().unwrap().last_run.unwrap().turns, 3, "and so does its tally");
+
+        drop(elsewhere);
+        assert_eq!(set.start(&hub, Workspace::open(&b.root).unwrap(), RunOptions::default()).unwrap(), Started::Running, "free again once that build ends");
     }
 
     /// A failed reset of the previous Try again line refuses the start before the starter runs.

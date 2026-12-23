@@ -23,10 +23,11 @@ use craft_anything_engine::inbox::{Answer, Inbox, InboxDir, Request};
 use craft_anything_engine::project::{Project, Purpose};
 use craft_anything_engine::questions::AskedQuestion;
 use craft_anything_engine::workspace::progress::{AppFingerprintCache, BuildProgress};
-use craft_anything_engine::workspace::{CheckResult, LimitWindow, PlanUsage, ProjectUsage, Status, TargetRef, Workspace};
+use craft_anything_engine::workspace::{CheckResult, LimitWindow, PlanUsage, ProjectUsage, Status, TargetRef, Workspace, is_already_building, lock_build};
 use craft_anything_engine::{CallOptions, Caller, CancelToken, Engine, ToolOutput};
 use craft_anything_engines::game;
 use craft_anything_evidence::{ErrorCode, ToolError};
+use craft_anything_platform::fs::HeldLock;
 pub use craft_anything_platform::serve::StaticServer;
 use craft_anything_platform::serve::serve_dir;
 use craft_anything_platform::sync::Mutex;
@@ -346,6 +347,8 @@ fn clear_last_run(root: &Path) -> Result<(), ToolError> {
 impl RebuildRun {
     /// Start a run on a worker thread. Fails fast (before any work) when no coding agent is set up.
     pub fn start(hub: &AiHub, ws: Workspace, mut opts: RunOptions) -> Result<RebuildRun, ToolError> {
+        // First of all: a refused start must leave the records of the build under way alone.
+        let building = lock_build(&ws.root)?;
         // The CLI and one-off callers come straight here, without a RunSet. Clear before any
         // refusal, so a start that can't begin doesn't show the last run's line.
         clear_last_run(&ws.root)?;
@@ -354,14 +357,20 @@ impl RebuildRun {
         // everything below, the worker's saves included, works from this copy.
         let ws = Workspace::open(&ws.root).unwrap_or(ws);
         let queued = queued_request::restore(&ws, &mut opts)?;
-        let run = Self::start_prepared(hub, ws.clone(), opts)?;
+        let run = Self::start_locked(hub, ws.clone(), opts, building)?;
         queued_request::finished(&ws, queued.as_ref());
         Ok(run)
     }
 
     /// Start the snapshot already prepared by `RunSet`, which owns its queued-request cleanup.
     /// Reading the saved request again here could retire a newer request than the one starting.
-    fn start_prepared(hub: &AiHub, mut ws: Workspace, opts: RunOptions) -> Result<RebuildRun, ToolError> {
+    fn start_prepared(hub: &AiHub, ws: Workspace, opts: RunOptions) -> Result<RebuildRun, ToolError> {
+        let building = lock_build(&ws.root)?;
+        Self::start_locked(hub, ws, opts, building)
+    }
+
+    /// Start with the project's build lock taken: the worker holds `building` until the run ends.
+    fn start_locked(hub: &AiHub, mut ws: Workspace, opts: RunOptions, building: HeldLock) -> Result<RebuildRun, ToolError> {
         let cfg = hub.config();
         let entry = builder_backend(&cfg, opts.backend.as_deref().or_else(|| project_builder(&cfg, &ws)))?;
         // The person's choice of mode is a session setting. A run that waited its turn uses the mode
@@ -475,6 +484,8 @@ impl RebuildRun {
                 // The CLI can exit as soon as it sees completion: release the helper while its
                 // supervisor threads are still available to stop it.
                 drop(awake);
+                // Whoever sees the run end may start the next one at once.
+                drop(building);
                 ctx.emit(RunEvent::Finished { ok, message, paused });
                 r2.store(false, Ordering::SeqCst);
             })
