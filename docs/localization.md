@@ -77,7 +77,7 @@ and *oyun* with its endings as whole words (so *oyuncak*, a toy, stays an app), 
 so a translated suggestion keeps its project kind.
 
 The saved-builder replacement notice on Make, at build starts and after Just ask uses a UI catalog entry.
-Its Turkish wording was reviewed and approved by native speaker @MacallanTheRoot; other catalogs
+Its Turkish wording was reviewed and approved by native speaker @MacallanTheRoot, and German has its own; other catalogs
 retain the existing English notice pending their own reviews. Builder names are filled after lookup.
 The headless `builder_notice` (CLI, MCP and questions) keeps its English contract. Question
 answers also carry optional `builder_replacement` names (`saved` and `used`), which Just ask

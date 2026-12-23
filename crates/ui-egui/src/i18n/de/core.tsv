@@ -1519,15 +1519,15 @@ OpenAI API	OpenAI-API
 OpenRouter	OpenRouter
 Gemini API	Gemini-API
 Coding agent	Coding-Agent
-You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Einen Claude-, ChatGPT- oder OpenRouter-Schlüssel, ein lokales Modell (llama.cpp, LM Studio) oder einen Agenten, den Sie schon nutzen, können Sie später unter Einstellungen → KI hinzufügen. Ein Server per Adresse gehört in den Tab Eigener Endpunkt.
+You can add a Claude, ChatGPT or OpenRouter key, a local model (llama.cpp, LM Studio) or an agent you already use, later in Settings → AI. A server by its address goes on the Custom endpoint tab.	Einen Claude-, ChatGPT- oder OpenRouter-Schlüssel, ein lokales Modell (llama.cpp, LM Studio) oder einen Agenten, den du schon nutzt, kannst du später unter Einstellungen → KI hinzufügen. Ein Server per Adresse gehört in den Tab Eigener Endpunkt.
 Checkpoint	Checkpoint
 Workflow	Workflow
 ComfyUI address	ComfyUI-Adresse
 ComfyUI workflow	ComfyUI-Workflow
 e.g. http://192.168.1.20:8188	z. B. http://192.168.1.20:8188
 API-format workflow JSON, optional	Workflow-JSON im API-Format, optional
-on your server	auf Ihrem Server
-No key needed; pictures are made on your server.	Kein Schlüssel nötig; die Bilder entstehen auf Ihrem Server.
+on your server	auf deinem Server
+No key needed; pictures are made on your server.	Kein Schlüssel nötig; die Bilder entstehen auf deinem Server.
 Test ComfyUI	ComfyUI testen
 Looking for checkpoints…	Suche Checkpoints…
 {n} checkpoints found	{n} Checkpoints gefunden
@@ -1544,4 +1544,4 @@ Ghidra stays off for this project until your next request, which starts it again
 Stop Ghidra's analysis	Ghidras Analyse stoppen
 
 # Saved-builder notice: English until native-speaker review.
-The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.
+The AI chosen for this project ({saved}) is turned off or no longer set up. {used} builds instead.	Die für dieses Projekt gewählte KI ({saved}) ist ausgeschaltet oder nicht mehr eingerichtet. Stattdessen baut {used}.
