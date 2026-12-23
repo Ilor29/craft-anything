@@ -184,7 +184,8 @@ mod tests {
     }
 
     /// Every registered catalogue parses, and all of them carry the same key set: a language that
-    /// missed keys would fall back to English mid-interface.
+    /// missed keys would fall back to English mid-interface. Only the strings in `awaiting.txt` may
+    /// be in some catalogs and not in others, so one language's review needn't wait for the rest.
     #[test]
     fn catalogs_are_valid_and_have_matching_keys() {
         fn placeholders(s: &str) -> Vec<&str> {
@@ -215,6 +216,10 @@ mod tests {
             catalogs.push(keys);
         }
         assert!(catalogs.len() >= 2);
+        let awaiting: std::collections::BTreeSet<_> = include_str!("i18n/awaiting.txt").lines().filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+        for keys in &mut catalogs {
+            keys.retain(|k| !awaiting.contains(k.as_str()));
+        }
         for c in catalogs.iter().skip(1) {
             assert_eq!(catalogs.first(), Some(c));
         }

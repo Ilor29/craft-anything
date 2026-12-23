@@ -1,0 +1,243 @@
+# Strings from awaiting.txt, informal "du". Drafted with an AI from the English source.
+Open in its own window	In eigenem Fenster öffnen
+Copy these lines	Diese Zeilen kopieren
+Wrap long lines	Lange Zeilen umbrechen
+Drag to change the height	Ziehen, um die Höhe zu ändern
+{name}: build activity	{name}: Bauaktivität
+{name} is turned off. Turn it on or choose another AI.	{name} ist ausgeschaltet. Schalte sie ein oder wähle eine andere KI.
+Choose another AI	Andere KI wählen
+Requests per minute	Anfragen pro Minute
+Set request rate	Anfragen pro Minute festlegen
+Set to 0 for no limit.	0 bedeutet kein Limit.
+Enter a whole number, or 0 for no limit.	Gib eine ganze Zahl ein oder 0 für kein Limit.
+Builder's tools	Werkzeuge des Builders
+Auto: building tools only below a 64k window, every tool from there.	Auto: unter einem 64k-Fenster nur die Werkzeuge zum Bauen, ab dort alle.
+Auto: every tool, as this AI is a paid service.	Auto: alle Werkzeuge, weil diese KI ein bezahlter Dienst ist.
+Change a builder's tools	Werkzeuge eines Builders ändern
+That folder's name has characters Craft Anything can't read. Pick another folder.	Der Name dieses Ordners enthält Zeichen, die Craft Anything nicht lesen kann. Wähle einen anderen Ordner.
+Does the site show more once you're signed in?	Zeigt die Seite mehr, wenn du angemeldet bist?
+Sign in to this site	Bei dieser Seite anmelden
+A browser window opens: sign in there yourself, then close it. Craft Anything never sees your password. The sign-in is kept on this computer and used when this site is studied.	Ein Browserfenster öffnet sich: Melde dich dort selbst an und schließe es dann. Craft Anything sieht dein Passwort nie. Die Anmeldung bleibt auf diesem Computer und wird genutzt, wenn diese Seite untersucht wird.
+Sign in in the browser window that opened, then close it.	Melde dich im geöffneten Browserfenster an und schließe es dann.
+Stop waiting	Nicht mehr warten
+Finish signing in to the site first.	Schließe zuerst die Anmeldung bei der Seite ab.
+Couldn't sign in to the site.	Die Anmeldung bei der Seite hat nicht geklappt.
+The sign-in window was closed. Studies of this site will use what it saved.	Das Anmeldefenster wurde geschlossen. Untersuchungen dieser Seite nutzen, was es gespeichert hat.
+Your sign-in was saved, but the site still asks you to sign in. Sign in again and choose "remember me" if the site offers it.	Deine Anmeldung wurde gespeichert, aber die Seite fragt weiter danach. Melde dich noch einmal an und wähle „Angemeldet bleiben“, falls die Seite das anbietet.
+Your sign-in was saved, but opening the site again to check it didn't work.	Deine Anmeldung wurde gespeichert, aber die Seite ließ sich zur Kontrolle nicht noch einmal öffnen.
+The sign-in window was open too long, so it was closed. What it had saved is kept.	Das Anmeldefenster war zu lange offen und wurde geschlossen. Was es gespeichert hatte, bleibt erhalten.
+Stopped waiting for the sign-in window. What it had saved is kept.	Es wird nicht mehr auf das Anmeldefenster gewartet. Was es gespeichert hatte, bleibt erhalten.
+Stopped the sign-in.	Anmeldung abgebrochen.
+From your request:	Aus deiner Anfrage:
+A sign-in is saved for this site, and studies of it use it.	Für diese Seite ist eine Anmeldung gespeichert, und Untersuchungen nutzen sie.
+The window opens with the saved sign-in; what you leave when you close it replaces it. To use another account, sign out on the site there first.	Das Fenster öffnet sich mit der gespeicherten Anmeldung. Der Stand beim Schließen ersetzt sie. Für ein anderes Konto melde dich dort zuerst von der Seite ab.
+Forget the saved sign-in	Gespeicherte Anmeldung löschen
+Studies of this site start signed out again.	Untersuchungen dieser Seite starten wieder ohne Anmeldung.
+Forgot the saved sign-in. Studies of this site start signed out again.	Gespeicherte Anmeldung gelöscht. Untersuchungen dieser Seite starten wieder ohne Anmeldung.
+No sign-in was saved, so there was nothing to forget.	Es war keine Anmeldung gespeichert, also gab es nichts zu löschen.
+Couldn't forget the sign-in.	Die Anmeldung konnte nicht gelöscht werden.
+Wait until the new project is made.	Warte, bis das neue Projekt angelegt ist.
+This project's usage record couldn't be read, so what its builds spent isn't known.	Die Verbrauchsdaten dieses Projekts konnten nicht gelesen werden, deshalb ist nicht bekannt, was seine Builds verbraucht haben.
+Arguments in square brackets must be a list of quoted words, like ["--port", "8080"]. Or leave out the brackets and separate them with spaces.	Argumente in eckigen Klammern müssen eine Liste von Wörtern in Anführungszeichen sein, etwa ["--port", "8080"]. Oder lass die Klammern weg und trenne sie mit Leerzeichen.
+Search project files	Projektdateien durchsuchen
+Starts it and reads its tools, without adding it.	Startet es und liest seine Werkzeuge ein, ohne es hinzuzufügen.
+Test a plugin	Plugin testen
+It answered, with no tools.	Es hat geantwortet, bietet aber keine Werkzeuge an.
+It answered with {n} tools: {names}.	Es hat mit {n} Werkzeugen geantwortet: {names}.
+The plugin's test failed.	Der Test des Plugins ist fehlgeschlagen.
+This run used {tokens}, {cost}.	Dieser Lauf hat {tokens} verbraucht, {cost}.
+This run used {tokens}. Its cost isn't known: not every turn reported its own.	Dieser Lauf hat {tokens} verbraucht. Die Kosten sind nicht bekannt: Nicht jeder Schritt hat seine gemeldet.
+This run's builder didn't report how many tokens it used.	Der Builder dieses Laufs hat nicht gemeldet, wie viele Tokens er verbraucht hat.
+Take a sound out of an Unreal game	Einen Sound aus einem Unreal-Spiel holen
+Hold to the floor	Mindeststandard einhalten
+{program} (or its path on {host})	{program} (oder der Pfad dazu auf {host})
+Chat AI	Chat-KI
+Use for chat	Zum Chatten verwenden
+Builder for a new run: {name}	Builder für einen neuen Lauf: {name}
+No builder available for a new run.	Kein Builder für einen neuen Lauf verfügbar.
+Builds aren't counted while this record can't be read.	Builds werden nicht gezählt, solange diese Daten nicht lesbar sind.
+Set it aside and count again	Beiseitelegen und neu zählen
+Moves usage.json aside as usage.unreadable.json in the project folder and starts a new record. Builds from now on are counted; earlier ones aren't included.	Legt usage.json im Projektordner als usage.unreadable.json beiseite und beginnt neu. Gezählt werden Builds ab jetzt, frühere sind nicht enthalten.
+Count the usage again	Verbrauch neu zählen
+Set aside as usage.unreadable.json. Builds are counted again from now.	Als usage.unreadable.json beiseitegelegt. Builds werden ab jetzt wieder gezählt.
+Couldn't set the usage record aside.	Die Verbrauchsdaten konnten nicht beiseitegelegt werden.
+at least {n}	mindestens {n}
+Counted again since an unreadable usage record was set aside (usage.unreadable.json): earlier builds aren't included.	Neu gezählt, seit unlesbare Verbrauchsdaten beiseitegelegt wurden (usage.unreadable.json): Frühere Builds sind nicht enthalten.
+Count a project's usage again	Verbrauch eines Projekts neu zählen
+A newer version of Ghidra is available.	Eine neuere Version von Ghidra ist verfügbar.
+Needs a newer Java	Braucht ein neueres Java
+Install incomplete	Installation unvollständig
+Unsupported version	Nicht unterstützte Version
+Get Ghidra {version}	Ghidra {version} holen
+Ghidra's install is incomplete.	Die Installation von Ghidra ist unvollständig.
+An older Ghidra is installed and still works. Craft Anything can bring Ghidra {version} and the Java runtime it needs (about {mb} MB) in beside it, in its own folder. Nothing else on your computer changes.	Ein älteres Ghidra ist installiert und funktioniert weiter. Craft Anything kann Ghidra {version} und die nötige Java-Laufzeit (etwa {mb} MB) daneben in einem eigenen Ordner einrichten. Sonst ändert sich nichts auf deinem Computer.
+Your reply to ‘{question}’ is saved, but its delivery isn't confirmed: {reply}	Deine Antwort auf ‚{question}‘ ist gespeichert, aber die Zustellung ist nicht bestätigt: {reply}
+Retry these words while the question is still waiting. If it has ended, keep them for your next message.	Sende diesen Text noch einmal, solange die Frage offen ist. Ist sie beendet, heb ihn für deine nächste Nachricht auf.
+Delivery status couldn't be confirmed: {reason}	Die Zustellung konnte nicht bestätigt werden: {reason}
+Send the answer	Antwort senden
+Read the conversation	Gespräch lesen
+Reading the conversation	Gespräch wird gelesen
+Sending your answer…	Deine Antwort wird gesendet …
+UI scale	Größe der Oberfläche
+UI scale percentage	Größe der Oberfläche in Prozent
+Reset UI scale	Größe der Oberfläche zurücksetzen
+{name} can't be attached: a message takes videos up to 100 MB.	{name} kann nicht angehängt werden: Eine Nachricht nimmt Videos bis 100 MB an.
+Attach pictures or videos	Bilder oder Videos anhängen
+Pictures and videos	Bilder und Videos
+Videos	Videos
+Attach pictures or videos (or drop them here; paste pictures)	Bilder oder Videos anhängen (oder hierher ziehen; Bilder auch einfügen)
+The builder gets videos as files, not as pictures of their frames.	Der Builder bekommt Videos als Dateien, nicht als Einzelbilder.
+(1 video attached)	(1 Video angehängt)
+({n} videos attached)	({n} Videos angehängt)
+(1 picture and 1 video attached)	(1 Bild und 1 Video angehängt)
+({n} pictures and 1 video attached)	({n} Bilder und 1 Video angehängt)
+(1 picture and {n} videos attached)	(1 Bild und {n} Videos angehängt)
+({p} pictures and {v} videos attached)	({p} Bilder und {v} Videos angehängt)
+Copy this entry	Diesen Eintrag kopieren
+Longer than shown here: Copy takes all of it.	Länger als hier gezeigt: Kopieren nimmt alles mit.
+Nothing here with these filters.	Mit diesen Filtern gibt es hier nichts.
+Nothing recorded yet	Noch nichts aufgezeichnet
+Show the Raw tab	Tab „Rohdaten“ anzeigen
+What an AI is sent and sends back shows here as it happens: messages, tool calls with their JSON, tool results and summaries. Secrets are hidden. It stays on this computer.	Hier siehst du live, was eine KI bekommt und zurückschickt: Nachrichten, Werkzeugaufrufe mit ihrem JSON, Werkzeugergebnisse und Zusammenfassungen. Geheimnisse sind ausgeblendet. Alles bleibt auf diesem Computer.
+cut to fit	gekürzt
+failed	fehlgeschlagen
+showing the newest {n}	die neuesten {n}
+streaming	läuft
+succeeded	erfolgreich
+{n} entries, {kb} KB kept	{n} Einträge, {kb} KB behalten
+{n} older ones let go	{n} ältere verworfen
+Free models have their own daily request limits and can be busy.	Kostenlose Modelle haben eigene Tageslimits für Anfragen und können ausgelastet sein.
+This model can't call tools, so builds ask it in plain text, which works less well.	Dieses Modell kann keine Werkzeuge aufrufen. Builds fragen es deshalb in reinem Text, was schlechter funktioniert.
+Its context window is only {tokens} tokens, so long builds may not fit.	Sein Kontextfenster fasst nur {tokens} Tokens, lange Builds passen vielleicht nicht hinein.
+{n} models found, {free} free	{n} Modelle gefunden, {free} kostenlos
+free	kostenlos
+no tools	keine Werkzeuge
+Coding agents	Coding-Agents
+Many sign in with your own subscription, so no key is needed.	Viele melden sich mit deinem eigenen Abo an, dann brauchst du keinen Schlüssel.
+An API key, billed per use, or a model server such as llama.cpp.	Ein API-Schlüssel, nach Verbrauch abgerechnet, oder ein Modellserver wie llama.cpp.
+Nothing can build yet: install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once (many sign in with your own subscription, so no API key is needed), or add an API key below.	Noch kann nichts bauen: Installiere einen Coding-Agent wie Claude Code, Codex oder Gemini CLI und melde dich dort einmal an (bei vielen reicht dein eigenes Abo, ein API-Schlüssel ist nicht nötig), oder füge unten einen API-Schlüssel hinzu.
+Install a coding agent such as Claude Code, Codex or Gemini CLI and sign in to it once, then press Look again. Many sign in with your own subscription, so no API key is needed. Or add any engine that speaks the OpenAI API, such as llama.cpp, or a hosted service with its key.	Installiere einen Coding-Agent wie Claude Code, Codex oder Gemini CLI, melde dich dort einmal an und klicke dann auf „Noch einmal ansehen“. Bei vielen reicht dein eigenes Abo, ein API-Schlüssel ist nicht nötig. Oder füge eine Engine hinzu, die die OpenAI-API versteht, etwa llama.cpp, oder einen Online-Dienst mit seinem Schlüssel.
+Building needs a coding agent on this computer (Claude Code, Codex or Gemini CLI: install one and sign in to it once in its own window). Many sign in with your own subscription, so no API key is needed. Or add an AI with an API key. Craft Anything never sees your account.	Zum Bauen braucht es einen Coding-Agent auf diesem Computer (Claude Code, Codex oder Gemini CLI: Installiere einen und melde dich einmal in seinem eigenen Fenster an). Bei vielen reicht dein eigenes Abo, ein API-Schlüssel ist nicht nötig. Oder füge eine KI mit API-Schlüssel hinzu. Craft Anything sieht dein Konto nie.
+Nothing found yet. We look for coding agents (Claude Code, Codex, Gemini CLI: many need no API key once you sign in), API keys and local model servers (llama.cpp, LM Studio). One on another port or computer can be added on the Custom endpoint tab.	Noch nichts gefunden. Wir suchen nach Coding-Agents (Claude Code, Codex, Gemini CLI: Viele brauchen nach der Anmeldung keinen API-Schlüssel), API-Schlüsseln und lokalen Modellservern (llama.cpp, LM Studio). Einen auf einem anderen Port oder Computer fügst du im Tab „Eigener Endpunkt“ hinzu.
+Subscription sign-in	Anmeldung mit Abo
+Your own server	Dein eigener Server
+The app's own sign-in	Anmeldung in der App selbst
+Uses your plan's limits; requests aren't billed to an API key.	Nutzt die Limits deines Abos; Anfragen werden keinem API-Schlüssel berechnet.
+Each request is billed to the key's account.	Jede Anfrage wird dem Konto des Schlüssels berechnet.
+Runs on a server you control; no account is billed.	Läuft auf einem Server, den du selbst betreibst; keinem Konto wird etwas berechnet.
+Uses whatever the app is signed in with: a plan or a key. Check it to find out which.	Nutzt, womit die App angemeldet ist: ein Abo oder einen Schlüssel. Prüfe sie, um es herauszufinden.
+Account: {account}	Konto: {account}
+Saved findings by kind	Gespeicherte Befunde nach Art
+No saved findings yet	Noch keine gespeicherten Befunde
+What tools find is saved here; nothing runs again to show it.	Was Werkzeuge finden, wird hier gespeichert; zum Anzeigen läuft nichts noch einmal.
+Ask about this	Dazu fragen
+Attached: {what}	Angehängt: {what}
+Remove the attachment	Anhang entfernen
+Extracted by	Extrahiert von
+No separate AI	Keine eigene KI
+The builder takes what it needs itself.	Der Builder holt sich selbst, was er braucht.
+After the study, this AI takes the game's own files out for the builder. For everything you make, like Extracts in Settings → AI.	Nach der Untersuchung holt diese KI die eigenen Dateien des Spiels für den Builder heraus. Gilt für alles, was du baust, wie „Extrakte“ unter Einstellungen → KI.
+unknown version	unbekannte Version
+the folder set in Settings → Engines	dem unter Einstellungen → Engines festgelegten Ordner
+the engine store	dem Engine-Speicher
+a standard install folder	einem üblichen Installationsordner
+an unpacked copy	einer entpackten Kopie
+Ghidra {version}: {path}, from {source}.	Ghidra {version}: {path}, aus {source}.
+{agent} hasn't reported its plan's usage limits, so they can't be shown.	{agent} hat die Nutzungslimits des Abos nicht gemeldet, deshalb lassen sie sich nicht anzeigen.
+Reported by {agent} {ago} ago.	Von {agent} vor {ago} gemeldet.
+5-hour limit	5-Stunden-Limit
+Weekly limit	Wochenlimit
+Weekly limit (Opus)	Wochenlimit (Opus)
+Weekly limit (Sonnet)	Wochenlimit (Sonnet)
+Extra usage	Zusätzliche Nutzung
+Limit ({id})	Limit ({id})
+Used up	Aufgebraucht
+{n}% used	{n} % verbraucht
+Near the limit	Nahe am Limit
+Within the limit	Innerhalb des Limits
+{used}, resets in {when}	{used}, wird in {when} zurückgesetzt
+{used} before it reset	{used} vor dem Zurücksetzen
+Some searches didn't finish, so something may be missing: {searches}.	Einige Suchen wurden nicht fertig, deshalb kann etwas fehlen: {searches}.
+coding agents other than OpenCode	Coding-Agents außer OpenCode
+the server at {address}	der Server unter {address}
+Show AI requests	KI-Anfragen anzeigen
+{backend} · {n} req/min	{backend} · {n} Anfragen/min
+AI without a name	KI ohne Namen
+AI requests	KI-Anfragen
+Requests from this window to API backends. Other apps and other Craft Anything processes aren't included.	Anfragen aus diesem Fenster an KI-Dienste mit API. Andere Apps und andere laufende Craft-Anything-Programme sind nicht enthalten.
+request spacing: at most {n} per minute	Abstand der Anfragen: höchstens {n} pro Minute
+No request is finished yet.	Noch ist keine Anfrage abgeschlossen.
+Model reply	Antwort des Modells
+Summary	Zusammenfassung
+Model list	Modellliste
+Context size lookup	Abfrage der Kontextgröße
+Connection test	Verbindungstest
+retry	neuer Versuch
+{n} s	{n} s
+unknown	unbekannt
+none	keine
+Held {held} · first data {data} · first text {text} · total {total}	Zurückgehalten {held} · erste Daten {data} · erster Text {text} · gesamt {total}
+Success	Erfolgreich
+Stopped	Gestoppt
+HTTP 429: the service refused the request. The cause can be your request rate or high demand.	HTTP 429: Der Dienst hat die Anfrage abgelehnt. Grund können zu viele Anfragen von dir oder hohe Auslastung sein.
+{result} (HTTP {status})	{result} (HTTP {status})
+Error	Fehler
+Tokens: {input} in, {output} out	Tokens: {input} ein, {output} aus
+Retry time from the service: {n} s	Wartezeit laut Dienst: {n} s
+held {n} s	{n} s zurückgehalten
+429, retry in {n} s	429, neuer Versuch in {n} s
+retry in {n} s	neuer Versuch in {n} s
+no reply {n} s	seit {n} s keine Antwort
+{backend}: HTTP 429. Craft Anything will send the request again.	{backend}: HTTP 429. Craft Anything sendet die Anfrage noch einmal.
+{backend}: Craft Anything will send the request again.	{backend}: Craft Anything sendet die Anfrage noch einmal.
+{backend}: new HTTP 429 refusal of the request sent at {time}	{backend}: Die Anfrage von {time} wurde erneut mit HTTP 429 abgelehnt
+Resize the list	Größe der Liste ändern
+Resize the side panel	Größe der Seitenleiste ändern
+Resize the console	Größe der Konsole ändern
+Waiting for your answer: {what}	Wartet auf deine Antwort: {what}
+Automatic (recommended)	Automatisch (empfohlen)
+Takes effect the next time Craft Anything starts. Change this only if the window flickers, stays blank or keeps the processor busy while idle.	Gilt ab dem nächsten Start von Craft Anything. Ändere das nur, wenn das Fenster flackert, leer bleibt oder den Prozessor im Leerlauf beschäftigt.
+{renderer} couldn't open the window, so it draws as Automatic would until you choose another one and start Craft Anything again.	{renderer} konnte das Fenster nicht öffnen. Es wird deshalb wie bei „Automatisch“ gezeichnet, bis du etwas anderes wählst und Craft Anything neu startest.
+Your choice of {renderer} was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open.	Deine Wahl {renderer} gilt bei diesem Start nicht: Craft Anything konnte neben seinen Einstellungen keine Notiz speichern. Die braucht es für den Fall, dass sich das Fenster nicht öffnet.
+The window couldn't open with {renderer}, the renderer chosen in Settings, so Craft Anything draws it as Automatic would until you choose another one in Settings › General and start Craft Anything again.	Das Fenster ließ sich mit {renderer}, der Auswahl aus den Einstellungen, nicht öffnen. Craft Anything zeichnet es deshalb wie bei „Automatisch“, bis du unter Einstellungen › Allgemein etwas anderes wählst und Craft Anything neu startest.
+Your choice of {renderer} in Settings was set aside at this start: Craft Anything couldn't save a note beside its settings, which it needs in case the window doesn't open. The window draws as Automatic would until that note can be saved.	Deine Wahl {renderer} aus den Einstellungen gilt bei diesem Start nicht: Craft Anything konnte neben seinen Einstellungen keine Notiz speichern. Die braucht es für den Fall, dass sich das Fenster nicht öffnet. Bis das klappt, wird das Fenster wie bei „Automatisch“ gezeichnet.
+Set a project's build spending limit	Ausgabenlimit für die Builds eines Projekts festlegen
+Build limits	Build-Limits
+Craft Anything doesn't run {builder}'s commands or set their time limit, so this limit doesn't reach them. A command that runs long is named in the build's feed.	Craft Anything führt die Befehle von {builder} nicht selbst aus und legt ihr Zeitlimit nicht fest. Dieses Limit gilt deshalb nicht für sie. Ein Befehl, der lange läuft, wird im Verlauf des Builds genannt.
+From Settings ({time})	Aus den Einstellungen ({time})
+No limit	Kein Limit
+Set a project's command time limit	Zeitlimit für die Befehle eines Projekts festlegen
+Stop at a limit	Bei einem Limit anhalten
+What API keys were billed isn't known: the usage record can't be read.	Was API-Schlüsseln berechnet wurde, ist nicht bekannt: Die Verbrauchsdaten sind nicht lesbar.
+{n} h	{n} Std.
+{n} min	{n} Min.
+{time}, from Settings	{time}, aus den Einstellungen
+Billed to API keys so far: {amount}	API-Schlüsseln bisher berechnet: {amount}
+If {builder} uses an API key, the spending it reports counts against this limit. It is checked between the builder's turns, so one turn may go over the limit; Claude Code also stops itself at what is left. Builds on a plan don't count.	Nutzt {builder} einen API-Schlüssel, zählen die gemeldeten Ausgaben zu diesem Limit. Geprüft wird zwischen den Schritten des Builders, ein einzelner Schritt kann es also überschreiten. Claude Code hält zusätzlich selbst an, wenn der Rest aufgebraucht ist. Builds über ein Abo zählen nicht.
+{builder} runs on another computer over SSH. When a build starts, Craft Anything asks it what it is billed to: if it uses an API key, its reported spending counts against this limit (checked between the builder's turns, so one turn may go over; an agent that takes a budget cap also stops itself at what is left). Builds on a plan don't count.	{builder} läuft über SSH auf einem anderen Computer. Beim Start eines Builds fragt Craft Anything, worüber abgerechnet wird: Bei einem API-Schlüssel zählen die gemeldeten Ausgaben zu diesem Limit (geprüft zwischen den Schritten des Builders, ein einzelner Schritt kann es also überschreiten; ein Agent, der eine Budgetgrenze annimmt, hält zusätzlich selbst an, wenn der Rest aufgebraucht ist). Builds über ein Abo zählen nicht.
+{builder} runs on another computer over SSH, where Craft Anything can't ask whether it uses an API key, so this limit doesn't hold its builds.	{builder} läuft über SSH auf einem anderen Computer. Craft Anything kann dort nicht abfragen, ob ein API-Schlüssel genutzt wird. Dieses Limit gilt deshalb nicht für seine Builds.
+A build stops and asks once API keys were billed this much for it. Only builds billed to an API key count. A coding agent on an API key is checked between its turns, so one turn may go over. When a build starts, Craft Anything asks an agent over SSH what it is billed to: if it uses an API key, its reported spending counts against this limit (an agent that takes a budget cap also stops itself at what is left); where Craft Anything can't ask whether it uses an API key or can't read the answer, this limit doesn't hold its builds. Each project keeps its own once created.	Ein Build hält an und fragt nach, sobald API-Schlüsseln so viel dafür berechnet wurde. Nur Builds über einen API-Schlüssel zählen. Ein Coding-Agent mit API-Schlüssel wird zwischen seinen Schritten geprüft, ein einzelner Schritt kann das Limit also überschreiten. Beim Start eines Builds fragt Craft Anything einen Agent über SSH, worüber abgerechnet wird: Bei einem API-Schlüssel zählen die gemeldeten Ausgaben zu diesem Limit (ein Agent, der eine Budgetgrenze annimmt, hält zusätzlich selbst an, wenn der Rest aufgebraucht ist). Kann Craft Anything das nicht abfragen oder die Antwort nicht lesen, gilt das Limit nicht für seine Builds. Jedes Projekt behält nach dem Anlegen sein eigenes Limit.
+Saving the last change…	Die letzte Änderung wird gespeichert …
+The answer is ready.	Die Antwort ist da.
+The answer ended with an error.	Die Antwort endete mit einem Fehler.
+{name}: the builder has a question for you.	{name}: Der Builder hat eine Frage an dich.
+{name}: the work is done.	{name}: Die Arbeit ist fertig.
+{name}: the build stopped and needs you.	{name}: Der Build hat angehalten und braucht dich.
+{builder} isn't billed to an API key, so its builds don't count against this limit.	{builder} wird nicht über einen API-Schlüssel abgerechnet, deshalb zählen seine Builds nicht zu diesem Limit.
+{builder} runs on a server of your own, so its builds aren't billed and don't count against this limit.	{builder} läuft auf einem eigenen Server von dir, deshalb kosten seine Builds nichts und zählen nicht zu diesem Limit.
+A build {builder} is already running keeps the limit it started with; a change here applies from the next build.	Ein Build, an dem {builder} schon arbeitet, behält das Limit vom Start; eine Änderung hier gilt ab dem nächsten Build.
+Show the card	Karte anzeigen
+Craft Anything counts only builds it bills to an API key itself, so {builder}'s builds aren't counted against a spending limit.	Craft Anything zählt nur Builds, die es selbst über einen API-Schlüssel abrechnet. Die Builds von {builder} zählen deshalb zu keinem Ausgabenlimit.
+{builder}'s builds count only when it uses an API key. Its spending is then checked between its turns, so one turn may go over the limit.	Builds von {builder} zählen nur mit einem API-Schlüssel. Die Ausgaben werden dann zwischen den Schritten geprüft, ein einzelner Schritt kann das Limit also überschreiten.
+An update is installing, so this build waits until it's done.	Gerade wird ein Update installiert, deshalb wartet dieser Build, bis es fertig ist.
+This answer's cost isn't in the project's usage:	Die Kosten dieser Antwort fehlen im Verbrauch des Projekts:
+Craft Anything {new} is available (you have {now}).	Craft Anything {new} ist verfügbar (du hast {now}).
+Get it	Holen
+Later	Später
+Check quietly	Still im Hintergrund prüfen
+When the app opens, check quietly for a newer Craft Anything and say so on Home. The check uses the ArtCraft release catalog or GitHub. These servers can see your public IP address and other connection metadata. No answer is fine.	Beim Öffnen der App still nach einem neueren Craft Anything suchen und es auf „Start“ melden. Geprüft wird über den ArtCraft-Versionskatalog oder GitHub. Diese Server sehen deine öffentliche IP-Adresse und andere Verbindungsdaten. Kommt keine Antwort, ist das kein Problem.
+Craft Anything doesn't set the time limit of {builder}'s own commands, so this limit reaches only the ones it runs through Craft Anything. A command that runs long is named in the build's feed.	Craft Anything legt das Zeitlimit für die eigenen Befehle von {builder} nicht fest. Dieses Limit gilt deshalb nur für Befehle, die über Craft Anything laufen. Ein Befehl, der lange läuft, wird im Verlauf des Builds genannt.
+LM Studio is installed, but its local server isn't running. Start the server in LM Studio, load a model, then press Detect.	LM Studio ist installiert, aber sein lokaler Server läuft nicht. Starte den Server in LM Studio, lade ein Modell und klicke dann auf „Erkennen“.
+Model servers on this computer, such as llama.cpp, LM Studio or Ollama, are found only while they run. One on another port or computer can be added on the Custom endpoint tab.	Modellserver auf diesem Computer, etwa llama.cpp, LM Studio oder Ollama, werden nur gefunden, solange sie laufen. Einen auf einem anderen Port oder Computer fügst du im Tab „Eigener Endpunkt“ hinzu.
+Show {n} more	{n} weitere anzeigen
+Show fewer	Weniger anzeigen
