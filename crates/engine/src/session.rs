@@ -463,55 +463,125 @@ impl Session {
                 }
             }
         }
-        let root = crate::workspace::normalized(&project.root);
-        if self.project_evidence_root.as_ref() != Some(&root) {
-            self.project_evidence_digests.clear();
+        let reader = self.reader_of(project);
+        // Recomputed from what is read; an old count from a larger open must not survive this one.
+        self.keep_records(reader.read(), unknowns);
+        Ok(())
+    }
+
+    /// What reading the open project again needs from the session. Take it, let the session go, do
+    /// the slow [`ProjectReader::read`], and hand the result to [`Session::take_records`]: other
+    /// tools work meanwhile. `None` when no project is open.
+    pub fn project_reader(&self) -> Option<ProjectReader> {
+        self.project.clone().map(|project| self.reader_of(project))
+    }
+
+    /// Show what a [`ProjectReader`] read while the session was free. Nothing changes when another
+    /// project was opened meanwhile. What this session recorded or edited meanwhile is kept.
+    pub fn take_records(&mut self, mut read: ProjectRecords) -> Result<(), ToolError> {
+        let Some(open) = self.project.clone() else { return Ok(()) };
+        if crate::workspace::normalized(&open.root) != read.root {
+            return Ok(());
         }
-        // Recomputed below; an old count from a larger open must not survive this one.
-        self.unloaded_evidence = 0;
+        // Closed and opened again meanwhile: records left out as already loaded no longer are.
+        if read.reused.iter().any(|id| !self.ledger.contains_key(id)) {
+            return self.open_project(open);
+        }
+        // Recorded here again meanwhile: the one in memory isn't the file that was read.
+        for id in &read.reused {
+            if !self.project_evidence_digests.contains_key(id) {
+                read.digests.remove(id);
+            }
+        }
+        // The few small question files are read now: an older copy would undo an edit made meanwhile.
+        let unknowns = open.load_unknowns()?;
+        self.keep_records(read, unknowns);
+        Ok(())
+    }
+
+    fn reader_of(&self, project: Project) -> ProjectReader {
+        let root = crate::workspace::normalized(&project.root);
+        let known = if self.project_evidence_root.as_ref() == Some(&root) {
+            self.project_evidence_digests.iter().filter(|(id, _)| self.ledger.contains_key(*id)).map(|(id, digest)| (id.clone(), digest.clone())).collect()
+        } else {
+            HashMap::new()
+        };
+        ProjectReader { project, root, known }
+    }
+
+    fn keep_records(&mut self, read: ProjectRecords, unknowns: Vec<Unknown>) {
+        self.unloaded_evidence = read.unloaded;
         for u in unknowns {
             self.unknowns.insert(u.id.clone(), u);
         }
-        let mut stored = project.evidence_files();
-        // Newest first, so the budget keeps the most recent work.
-        stored.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| a.id.cmp(&b.id)));
-        let mut loaded = Vec::new();
-        let mut loaded_count = 0usize;
-        let mut digests = HashMap::new();
-        let mut bytes = 0u64;
-        for (i, f) in stored.iter().enumerate() {
-            if loaded_count >= MAX_LOADED_EVIDENCE || bytes.saturating_add(f.bytes) > MAX_LOADED_EVIDENCE_BYTES {
-                self.unloaded_evidence = stored.len().saturating_sub(i);
-                break;
-            }
-            let previous = self.project_evidence_digests.get(&f.id).filter(|_| self.ledger.contains_key(&f.id)).map(String::as_str);
-            match project.refresh_evidence(&f.id, previous) {
-                Ok((evidence, digest)) => {
-                    // Reusing an allocation does not make the record free: it consumes the same
-                    // count and byte budgets as a fresh load, and only selected digests survive.
-                    loaded_count += 1;
-                    bytes = bytes.saturating_add(f.bytes);
-                    digests.insert(f.id.clone(), digest);
-                    if let Some(ev) = evidence {
-                        loaded.push(ev);
-                    }
-                }
-                Err(e) => log::warn!("skipping project evidence {}: {}", f.id, e.message),
-            }
-        }
         // Oldest first into the ledger so `ledger()` (newest first) matches write order.
-        for mut ev in loaded.into_iter().rev() {
+        for mut ev in read.loaded.into_iter().rev() {
             self.keep_mark(&mut ev);
             if !self.ledger.contains_key(&ev.id) {
                 self.order.push(ev.id.clone());
             }
             self.ledger.insert(ev.id.clone(), ev);
         }
-        self.project_evidence_digests = digests;
-        self.project_evidence_root = Some(root);
-        self.project = Some(project);
+        self.project_evidence_digests = read.digests;
+        self.project_evidence_root = Some(read.root);
+        self.project = Some(read.project);
         crate::tools::investigation_tools::refresh(self);
-        Ok(())
+    }
+}
+
+/// Reads a project's stored evidence without the session, see [`Session::project_reader`].
+#[derive(Debug)]
+pub struct ProjectReader {
+    project: Project,
+    root: std::path::PathBuf,
+    /// The digest of each record's file as it was when the session loaded it.
+    known: HashMap<String, String>,
+}
+
+/// What a [`ProjectReader`] read, for [`Session::take_records`].
+#[derive(Debug)]
+pub struct ProjectRecords {
+    project: Project,
+    root: std::path::PathBuf,
+    /// New or changed records, newest first.
+    loaded: Vec<Evidence>,
+    /// Records whose file hasn't changed: the session's own copies are used.
+    reused: Vec<String>,
+    digests: HashMap<String, String>,
+    unloaded: usize,
+}
+
+impl ProjectReader {
+    /// Scan, read and check the project's records: up to [`MAX_LOADED_EVIDENCE`] of them and a byte budget.
+    pub fn read(self) -> ProjectRecords {
+        let ProjectReader { project, root, known } = self;
+        let mut stored = project.evidence_files();
+        // Newest first, so the budget keeps the most recent work.
+        stored.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| a.id.cmp(&b.id)));
+        let (mut loaded, mut reused) = (Vec::new(), Vec::new());
+        let mut digests = HashMap::new();
+        let mut bytes = 0u64;
+        let mut unloaded = 0;
+        for (i, f) in stored.iter().enumerate() {
+            if digests.len() >= MAX_LOADED_EVIDENCE || bytes.saturating_add(f.bytes) > MAX_LOADED_EVIDENCE_BYTES {
+                unloaded = stored.len().saturating_sub(i);
+                break;
+            }
+            match project.refresh_evidence(&f.id, known.get(&f.id).map(String::as_str)) {
+                Ok((evidence, digest)) => {
+                    // Reusing an allocation does not make the record free: it consumes the same
+                    // count and byte budgets as a fresh load, and only selected digests survive.
+                    bytes = bytes.saturating_add(f.bytes);
+                    digests.insert(f.id.clone(), digest);
+                    match evidence {
+                        Some(ev) => loaded.push(ev),
+                        None => reused.push(f.id.clone()),
+                    }
+                }
+                Err(e) => log::warn!("skipping project evidence {}: {}", f.id, e.message),
+            }
+        }
+        ProjectRecords { project, root, loaded, reused, digests, unloaded }
     }
 }
 
@@ -570,6 +640,50 @@ mod tests {
             assert!(!project.load_evidence(&old.id).unwrap().carries_target_content, "the saved one couldn't be changed");
             assert!(session.evidence(&old.id).unwrap().carries_target_content);
         }
+    }
+
+    /// The session is free while a project is read again, so anything may happen to it meanwhile.
+    #[test]
+    fn records_read_while_the_session_was_free_keep_what_happened_meanwhile() {
+        let dir = crate::testing::temp_dir();
+        let a = Project::create(&dir.join("a.cany"), "A", Purpose::Education).unwrap();
+        let b = Project::create(&dir.join("b.cany"), "B", Purpose::Education).unwrap();
+        let (old, new, mine) = (evidence("old"), evidence("new"), evidence("mine"));
+        a.store_evidence(&old).unwrap();
+        let mut question = Unknown::new("Why?", "native", Severity::Medium);
+        a.store_unknown(&question).unwrap();
+        let mut session = crate::testing::session();
+        assert!(session.project_reader().is_none());
+        session.open_project(a.clone()).unwrap();
+
+        // Another process added `new`; this session recorded and edited things during the read.
+        a.store_evidence(&new).unwrap();
+        let read = session.project_reader().unwrap().read();
+        session.record(mine.clone()).unwrap();
+        session.record(Evidence { summary: "shown here".into(), ..old.clone() }).unwrap();
+        question.question = "Why now?".into();
+        session.put_unknown(question.clone()).unwrap();
+        session.take_records(read).unwrap();
+        for id in [&old.id, &new.id, &mine.id] {
+            assert!(session.evidence(id).is_some(), "{id}");
+        }
+        assert_eq!(session.unknown(&question.id).unwrap().question, "Why now?");
+        assert!(!session.project_evidence_digests.contains_key(&old.id), "the copy recorded here isn't taken for the file");
+
+        // Closed and opened again: records the reader took for loaded are loaded anew.
+        let read = session.project_reader().unwrap().read();
+        session.close_project();
+        session.open_project(Project::create(&dir.join("c.cany"), "C", Purpose::Education).unwrap()).unwrap();
+        session.project = Some(a.clone());
+        session.take_records(read).unwrap();
+        assert!(session.evidence(&old.id).is_some() && session.evidence(&new.id).is_some());
+
+        // Another project is open by now: nothing of A reaches it.
+        let read = session.project_reader().unwrap().read();
+        session.open_project(b.clone()).unwrap();
+        session.take_records(read).unwrap();
+        assert_eq!(session.project.as_ref().unwrap().root, b.root);
+        assert_eq!(session.ledger_len(), 0);
     }
 
     /// A session that opens a second project must not carry the first project's ledger or open
