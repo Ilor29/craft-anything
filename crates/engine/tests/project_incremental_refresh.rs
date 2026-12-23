@@ -65,6 +65,41 @@ fn unchanged_refresh_reuses_large_evidence_and_still_loads_new_records() {
     }
 }
 
+/// Reading a project again without the session shows the same records, and what needs the session
+/// reads no record. The times are printed, not checked: they depend on the machine.
+#[test]
+fn a_refresh_reads_the_records_while_the_session_is_free() {
+    let dir = tempfile::tempdir().unwrap();
+    let project = project(&dir.path().join("project.cany"));
+    let ids: Vec<_> = (0..60)
+        .map(|tag| {
+            let ev = evidence(tag, 1024 * 1024);
+            project.store_evidence(&ev).unwrap();
+            ev.id
+        })
+        .collect();
+    let mut session = Session::isolated(dir.path());
+    session.open_project(project.clone()).unwrap();
+    let addresses: Vec<_> = ids.iter().map(|id| payload_address(&session, id)).collect();
+    let started = Instant::now();
+    session.open_project(project.clone()).unwrap();
+    let whole = started.elapsed();
+
+    let started = Instant::now();
+    let reader = session.project_reader().unwrap();
+    let mut held = started.elapsed();
+    let read = reader.read();
+    // The records are read already: removing them now can't matter to what still needs the session.
+    std::fs::remove_dir_all(project.root.join("evidence")).unwrap();
+    let started = Instant::now();
+    session.take_records(read).unwrap();
+    held += started.elapsed();
+    eprintln!("refresh benchmark: 60 records / 60 MiB payload, session held before={whole:?}, now={held:?}");
+    for (id, address) in ids.iter().zip(addresses) {
+        assert_eq!(payload_address(&session, id), address, "an unchanged record is reused");
+    }
+}
+
 #[test]
 fn preserved_metadata_cannot_hide_changed_or_partially_written_evidence() {
     let dir = tempfile::tempdir().unwrap();

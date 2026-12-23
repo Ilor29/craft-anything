@@ -1572,7 +1572,7 @@ Owner: open · Status: in progress
       findings stay visible. File scans, reads and byte hashing still run under the caller's
       session lock; repeated JSON decoding, canonical hashing and payload replacement do not.
       — claimed: Afloat16, branch refactor/r2.2-incremental-investigation-refresh
-- [ ] The refresh above still scans, reads and hashes every investigation and evidence file while
+- [x] The refresh above still scans, reads and hashes every investigation and evidence file while
       the caller holds the session lock, so a large project on a slow or network drive holds up
       every other tool for that long (review of #2211). Read and hash outside the lock, then take
       it only to swap in what changed

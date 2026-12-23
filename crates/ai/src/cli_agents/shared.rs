@@ -84,11 +84,10 @@ impl SharedConversation {
                         let Some(conversation) = conversation.as_mut() else { continue };
                         let events = conversation.poll();
                         if events.iter().any(|event| matches!(event, AgentEvent::ToolFinished { .. } | AgentEvent::TurnDone { .. })) {
-                            let refresh = {
-                                let mut session = engine.session();
-                                let project = session.project.clone();
-                                project.map(|project| session.open_project(project)).transpose()
-                            };
+                            // Read while the session is free, so other tools don't wait for a slow drive.
+                            let reader = engine.session().project_reader();
+                            let read = reader.map(|reader| reader.read());
+                            let refresh = read.map(|read| engine.session().take_records(read)).transpose();
                             if let Err(error) = refresh {
                                 let _ = output.send(AgentEvent::Error {
                                     message: format!("Couldn't refresh the shared investigation: {}", error.message),

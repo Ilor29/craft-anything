@@ -2185,7 +2185,7 @@ impl Worker {
                 long.observe(&e, Instant::now(), &roots);
                 refresh |= matches!(e, AgentEvent::ToolFinished { .. });
                 if matches!(e, AgentEvent::TurnDone { .. }) {
-                    refresh_investigation(&mut self.shown().session(), ws);
+                    refresh_investigation(&self.shown(), ws, true);
                     refresh = false;
                 }
                 match &e {
@@ -2256,8 +2256,7 @@ impl Worker {
                     return Ok(reply);
                 }
             }
-            if refresh && let Some(mut session) = self.shown().try_session() {
-                refresh_investigation(&mut session, ws);
+            if refresh && refresh_investigation(&self.shown(), ws, false) {
                 refresh = false;
             }
             if !self.stop.is_cancelled() {
@@ -2276,8 +2275,7 @@ impl Worker {
                 if refresh {
                     let until = Instant::now() + LEAVING_REFRESH_WAIT;
                     loop {
-                        if let Some(mut session) = self.shown().try_session() {
-                            refresh_investigation(&mut session, ws);
+                        if refresh_investigation(&self.shown(), ws, false) {
                             break;
                         }
                         if Instant::now() >= until {
@@ -2393,14 +2391,21 @@ fn left_notes_are_a_request(ws: &mut Workspace) {
 }
 
 /// Read the investigation again after the builder's tools changed it; a view refresh, so a failure
-/// is only logged.
-fn refresh_investigation(session: &mut craft_anything_engine::Session, ws: &Workspace) {
-    let project = session.project.clone().filter(|project| project.root == ws.investigation_dir());
-    if let Some(project) = project
-        && let Err(error) = session.open_project(project)
-    {
+/// is only logged. The files are read while the session is free, so a large project on a slow drive
+/// doesn't hold up other tools. False when a tool holds the session and `wait` is false.
+fn refresh_investigation(engine: &Engine, ws: &Workspace, wait: bool) -> bool {
+    let session = || if wait { Some(engine.session()) } else { engine.try_session() };
+    let reader = {
+        let Some(shown) = session() else { return false };
+        shown.project.as_ref().filter(|project| project.root == ws.investigation_dir()).and_then(|_| shown.project_reader())
+    };
+    let Some(reader) = reader else { return true };
+    let read = reader.read();
+    let Some(mut shown) = session() else { return false };
+    if let Err(error) = shown.take_records(read) {
         log::warn!("Couldn't refresh the investigation: {}", error.message);
     }
+    true
 }
 
 /// What the tools working for the builder say that the feed hasn't shown yet (a decompile waiting
