@@ -44,6 +44,7 @@ source or topic, not the thing to build, so *Tee sellest mängust veebileht* is 
 `crates/ui-egui/src/i18n/ka/` has the same keys as the other catalogs. Written with Claude Code from the
 meaning of each English string; terminology and doubtful strings decided by a native Georgian speaker (@devius).
 Glyphs come from Noto Sans Georgian in craft-fonts, which the pinned craft-fonts already has; a test checks it.
+
 ## Italian
 
 **Italiano** (`it`) uses the informal "tu". `it` and `it-IT` select it, as does the system language when it is
@@ -180,13 +181,12 @@ The existing snapshot example accepts any catalog code with `--lang`, such as
 cargo run -p craft-anything-ui-egui --example snapshot -- --lang zh-hant --only settings --out-dir target/snapshots/zh-hant
 ```
 
-Chinese, Korean and Georgian glyphs use the existing craft-fonts fallback, which release and CI builds
-Spanish and Estonian are Latin script and need no extra glyphs. Chinese and Korean glyphs use the existing craft-fonts fallback, which release and CI builds
+Spanish and Estonian are Latin script and need no extra glyphs. Chinese, Korean and Georgian glyphs
+use the existing craft-fonts fallback, which release and CI builds already include.
 Vietnamese needs craft-fonts too: the bundled Figtree and egui's default fonts lack the letters with
 stacked marks (ạ, ả, ấ, ế, ơ, ư, ữ…), so a build without craft-fonts shows them as boxes. With
 craft-fonts, Noto Sans CJK SC supplies those letters (a different face from the Figtree around them);
-the script test in `theme.rs` checks every one of them. Chinese and Korean glyphs use the existing craft-fonts fallback, which release and CI builds
-already include. Local builds must set `CRAFT_FONTS_DIR` to a craft-fonts checkout
+the script test in `theme.rs` checks every one of them. Local builds must set `CRAFT_FONTS_DIR` to a craft-fonts checkout
 before compiling to get the same glyph coverage; with `CRAFT_FONTS_REQUIRED=1` set as well, a
 build that would leave the fonts out (no `CRAFT_FONTS_DIR`, or a bad one) fails instead of
 quietly showing boxes. The catalogs add no font assets.
