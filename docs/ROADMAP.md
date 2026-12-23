@@ -3012,7 +3012,7 @@ Gaps found while using the app for real projects.
       - claimed: ilijachrchev, branch feature/57-browse-deep-findings
 - [ ] Ask about one row inside a saved record (one function of a saved functions list, one
       string), not only the whole record (#57)
-- [ ] The local builder's core tool list (`LOCAL_BUILDER_CORE`, `crates/ai/src/agent.rs`) names
+- [x] The local builder's core tool list (`LOCAL_BUILDER_CORE`, `crates/ai/src/agent.rs`) names
       `rebuild_words`, `assets_spent` and `assets_note`, which are functions, not tools. Drop them,
       and test that every name in the list is a registered tool (found reviewing #503)
 - [x] One build lock per project across processes: a CLI `rebuild` start must not clear a desktop

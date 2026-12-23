@@ -396,18 +396,8 @@ fn logged_error(e: &ToolError) -> String {
 /// of writing; their descriptions alone take about 5,000 tokens, more than Ollama's default
 /// context holds (#417). Kept are the Build tools, every other enabled toolset, and the Core tools
 /// the builder's brief names: asking the person, the check, the generated assets and the unknowns.
-const LOCAL_BUILDER_CORE: &[&str] = &[
-    "core_person_ask",
-    "rebuild_check",
-    "rebuild_words",
-    "assets_image_generate",
-    "assets_model_generate",
-    "assets_spent",
-    "assets_note",
-    "core_unknowns_show",
-    "core_unknown_add",
-    "core_unknown_edit",
-];
+const LOCAL_BUILDER_CORE: &[&str] =
+    &["core_person_ask", "rebuild_check", "assets_image_generate", "assets_model_generate", "core_unknowns_show", "core_unknown_add", "core_unknown_edit"];
 
 /// The smallest conversation budget Auto offers every tool at: a 64k window less the quarter kept
 /// for the answer. The whole Core and Build list is about 6,000-8,000 tokens of descriptions; below
@@ -1293,6 +1283,14 @@ pub(crate) mod tests {
     use super::*;
     use crate::model::TurnResult;
     use std::collections::VecDeque;
+
+    /// A name in the lean list that no tool has is never offered, and nothing else would say so.
+    #[test]
+    fn every_name_in_the_lean_list_is_a_tool() {
+        let engine = Engine::shared(craft_anything_engine::testing::session(), crate::tools());
+        let missing: Vec<_> = LOCAL_BUILDER_CORE.iter().filter(|id| engine.registry().get(id).is_none()).collect();
+        assert!(missing.is_empty(), "no such tools: {missing:?}");
+    }
 
     #[test]
     fn only_an_http_429_counts_as_a_rate_limit_refusal() {
